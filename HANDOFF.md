@@ -18,7 +18,7 @@ Project: `D:\Projects\sahay2`
 - OpenAI Responses: live request succeeded directly and through the authenticated FastAPI answer route.
 - Sarvam Model API: authenticated `GET https://api.sarvam.ai/v2/models` returned HTTP 200 with 16 models.
 - Public tunnel: `/health/live` returned HTTP 200; `/api/v1/answer` without a bearer token returned HTTP 401.
-- `.venv\Scripts\python.exe -m pytest -q`: **29 passed**.
+- Previous complete pytest run: **29 passed**. A fresh rerun stalled after 10 tests and was interrupted without a summary; don't treat the interrupted run as a pass.
 - `docker compose config --quiet`: exit code 0. A later `docker info` call did not return.
 - Current local health returned 200/204; current public health returned 200 and a valid unauthenticated answer request returned 401.
 - Sarvam docs confirm Voice Agents support automatic language detection, code-mixed conversation, and English plus 11 Indian languages. The same language capabilities were saved on the draft. No Sarvam voice or phone call was made.
