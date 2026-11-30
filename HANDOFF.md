@@ -5,11 +5,12 @@ Project: `D:\Projects\sahay2`
 
 ## Current state
 
-- FastAPI backend is running locally on `127.0.0.1:8000` (process ID 11500).
-- A free Cloudflare Quick Tunnel is running (process ID 12092): `https://moscow-experiments-renewal-intense.trycloudflare.com`. The URL is temporary and changes after the process stops.
-- The owner reports that an Indian Sarvam phone number is rented. The number is not yet confirmed on an inbound deployment.
+- FastAPI backend is running locally on `127.0.0.1:8000` (current process ID 12160).
+- A free Cloudflare Quick Tunnel is running in the current exec session: `https://feel-collectables-watching-frame.trycloudflare.com`. The previous URL expired; the current URL is temporary and changes after the process stops.
+- The rented Sarvam number is present on telephony connection `3a792097-cd-6b8f7121-1b1c`, status `connection_successful`. No inbound deployment exists yet.
 - `.env` contains configured OpenAI, Sarvam, and `SARVAM_TOOL_TOKEN` values. Never display or commit their values. `.env` is ignored by Git and Docker.
-- The Sarvam Voice Agents MCP URL is registered in the user's global Codex config and OAuth login succeeded. This active Codex session did not reload the new tools; start a new Codex session to use the authenticated MCP. Sarvam selects one org/workspace from that SSO login.
+- The Sarvam Voice Agents MCP URL is registered in global Codex config and OAuth login succeeded. This session used the configured MCP through a Codex CLI child session.
+- Draft agent `SAHAY-AI-2--d8ee87b4-f4f7` exists with English plus 11 Indian languages, automatic language identification, code-mixing, barge-in, and a 600-second limit. Sarvam's voice catalogue had no exact Bulbul V4 speaker ID; its inherited Sarvam TTS v4 voice remains selected.
 - `README.md` and `config/sarvam-agent-setup.md` describe architecture and setup.
 
 ## Verification completed this session
@@ -18,19 +19,20 @@ Project: `D:\Projects\sahay2`
 - Sarvam Model API: authenticated `GET https://api.sarvam.ai/v2/models` returned HTTP 200 with 16 models.
 - Public tunnel: `/health/live` returned HTTP 200; `/api/v1/answer` without a bearer token returned HTTP 401.
 - `.venv\Scripts\python.exe -m pytest -q`: **29 passed**.
-- `docker compose config --quiet`: exit code 0.
-- Sarvam docs confirm Voice Agents support automatic language detection, code-mixed conversation, and English plus 11 Indian languages. No Sarvam voice or phone call was made in this session.
+- `docker compose config --quiet`: exit code 0. A later `docker info` call did not return.
+- Current local health returned 200/204; current public health returned 200 and a valid unauthenticated answer request returned 401.
+- Sarvam docs confirm Voice Agents support automatic language detection, code-mixed conversation, and English plus 11 Indian languages. The same language capabilities were saved on the draft. No Sarvam voice or phone call was made.
 
 ## Remaining blockers
 
-- The active session does not expose the authenticated Sarvam MCP tools. Start a fresh Codex session in this repo and continue using Sarvam MCP. If using REST instead, `SARVAM_ORG_ID`, `SARVAM_WORKSPACE_ID`, and a Voice Agents workspace API key are needed.
-- The agent, HTTP tool secret, committed version, and inbound deployment were not created. The rented number is not yet verified as callable.
-- Docker Desktop is installed but `com.docker.service` is stopped. Starting it was denied by Windows permissions, and `docker compose up --build -d` could not reach the Docker engine. No container startup was verified.
+- The draft agent exists, but the authenticated HTTP tool, committed version, and inbound deployment remain incomplete. Sarvam's MCP instructions require the Bearer credential to be stored as a masked workspace secret and referenced by ID; never send the raw token in the tool definition.
+- The rented number is onboarded but is not yet verified as callable through SAHAY. Do not place a paid test call without approval.
+- Docker Desktop processes are running but the Docker Engine API did not respond; no container startup is verified. Starting the service previously failed due to Windows permissions.
 - A real call, live multilingual voice behavior, and barge-in were not tested. Those provider operations may spend credits.
 
 ## Continue
 
-1. Keep `.env` private. Start a new Codex session so it loads the already-authenticated `sarvam-voice-agents` MCP. Do not paste credentials or tokens into chat.
-2. Use the authenticated MCP or dashboard to configure the agent from `config/sarvam-agent-setup.md`, create the authenticated HTTP tool, commit the agent, and deploy the rented number inbound. Enter `SARVAM_TOOL_TOKEN` only in the masked Bearer-secret field.
-3. The current tool URL is `https://moscow-experiments-renewal-intense.trycloudflare.com/api/v1/answer`. If the tunnel stops, run `cloudflared tunnel --url http://127.0.0.1:8000` and update the Sarvam tool to the new URL.
+1. Keep `.env` private. The user must approve storing `SARVAM_TOOL_TOKEN` as a masked Sarvam workspace secret for the current tool destination; never paste the value into chat or a visible agent configuration.
+2. Create HTTP tool `ask_sahay`: POST to `https://feel-collectables-watching-frame.trycloudflare.com/api/v1/answer`; send `question`, Call Transcript, and Interaction ID; use Bearer auth referencing the masked secret; use a 20-second timeout. Test only if the user approves the provider cost, then commit agent `SAHAY-AI-2--d8ee87b4-f4f7` and configure its 10-minute inbound deployment on the onboarded rented number.
+3. If the tunnel stops, run `cloudflared tunnel --url http://127.0.0.1:8000` and update the Sarvam tool to the new HTTPS URL.
 4. Start Docker Desktop's service from an elevated PowerShell window, then run `docker compose up --build -d` and check `http://localhost:8000/health/live`.

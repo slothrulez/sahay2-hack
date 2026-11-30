@@ -110,9 +110,9 @@ Keep .env out of version control. Do not put API keys into the browser, source f
 
 Follow config/sarvam-agent-setup.md for the agent prompt, API tool body, language list, settings, and deployment steps. Use Sarvam's live call-context picker for Call Transcript and Interaction ID.
 
-Sarvam documents workspace-scoped Voice Agents APIs and a hosted MCP server. The MCP supports `configure_agent`, `create_http_tool`, agent commits, and deployment configuration after Sarvam SSO. Workspace API calls need the organization and workspace IDs, which are not present in this checkout; the browser and Sarvam MCP connection are also unavailable in this session. The setup recipe records the exact agent and HTTP-tool values without inventing an undocumented payload.
+The authenticated Sarvam Voice Agents MCP confirmed the rented number is onboarded on a successful telephony connection. It created draft agent `SAHAY-AI-2--d8ee87b4-f4f7` with English and 11 Indian languages, automatic language identification, code-mixing, barge-in, and a 10-minute call limit. The workspace voice catalogue did not return an exact Bulbul V4 speaker ID, so the draft keeps its inherited Sarvam TTS v4 voice. The protected `ask_sahay` HTTP tool, committed version, and inbound deployment are still pending.
 
-The project owner reports that an Indian Sarvam number has already been rented. Do not buy another number. Confirm that it appears under Deploy → Phone Numbers, then assign it to an inbound deployment for the committed agent. Rented numbers renew every 30 days unless released.
+The agent tool should POST to `https://feel-collectables-watching-frame.trycloudflare.com/api/v1/answer`. Store the matching `SARVAM_TOOL_TOKEN` in Sarvam's masked workspace secret field; never put its value in the agent definition, README, or chat. The URL is a free, temporary Cloudflare Quick Tunnel and changes whenever the tunnel process stops. Rented numbers renew every 30 days unless released.
 
 ## Local voice demo
 
@@ -140,7 +140,7 @@ The API needs a public HTTPS URL so Sarvam can reach the HTTP tool. The Compose 
 
 Set the generated HTTPS URL plus /api/v1/answer in the Sarvam tool. Keep the bearer secret enabled. Quick Tunnels are explicitly for development: the URL is temporary, stops when cloudflared exits, has no uptime guarantee, and anyone with the URL can reach the service. The API exposes only health and the authenticated answer route. Keep the Windows machine online for a live demo. A stable hosted service and configured domain are more reliable for a six-day judging window.
 
-The project is using a temporary Cloudflare Quick Tunnel for this session. The hostname changes when the process stops, and the tunnel has no uptime guarantee. The current HTTPS health route returned 200; the answer route returned 401 without its bearer token. The Compose configuration still binds locally by default.
+The current temporary Cloudflare Quick Tunnel is `https://feel-collectables-watching-frame.trycloudflare.com`. Its public `/health/live` route returned 200 and the valid unauthenticated `/api/v1/answer` request returned 401. The hostname changes when the process stops, and the tunnel has no uptime guarantee. The Compose configuration still binds locally by default.
 
 ## Cost and usage
 
@@ -157,19 +157,20 @@ The project owner reports that the phone number is already rented. This session 
 - Responses requests set store=false. OpenAI account data controls still apply.
 - Sarvam Voice Agents maintains call records and stitched audio recording is enabled by default. Before a real demo, disable recording if the workspace permits it and set the shortest Voice Agents retention override. The owner-only workspace setting is not retroactive; the application cannot change it.
 - Urgent-danger handling is short and cannot provide emergency response. Medical and financial answers are informational and not professional advice.
-- A real multilingual phone call has not been tested. Sarvam documents automatic language detection, code-mixed speech, and support for English plus 11 Indian languages; each language and voice still needs a call test.
+- Agent configuration for automatic language identification, code-mixing, and English plus 11 Indian languages is saved. A real multilingual phone call, voice quality, and barge-in have not been tested; voice calls incur provider charges.
 - In-memory concurrency and usage limits apply to one app process only. A multi-instance deployment needs shared rate-limit storage before production use.
-- The public HTTPS endpoint is live, but the Sarvam agent, masked tool secret, committed version, and inbound deployment have not been provisioned. The rented number therefore is not verified as callable through SAHAY yet.
+- The Sarvam agent exists as a draft. The masked tool secret, committed version, and inbound deployment have not been provisioned, so the number is not yet callable through SAHAY.
 
 ## Current test and delivery status
 
-- Automated mock suite: 29 passed. These tests use provider mocks.
+- Automated mock suite: 29 passed in the previous complete run. A fresh rerun stalled after 10 tests and was stopped without a final result. These tests use provider mocks.
 - Live OpenAI smoke checks: Responses succeeded directly and through the authenticated FastAPI answer route.
 - Live Sarvam API smoke check: authenticated `GET /v2/models` returned HTTP 200 with 16 models.
-- Local Uvicorn and public HTTPS checks: `/health/live` returned 200; the public answer route returned 401 without a bearer token.
+- Local Uvicorn and current public HTTPS checks: `/health/live` returned 200; a valid unauthenticated answer request returned 401.
 - Sarvam Python SDK 1.1.1 with microphone extras: installed and the documented imports were verified.
-- Docker Compose configuration: validated successfully. Container build/start could not run because the Docker Desktop service is stopped and this session lacks permission to start it.
-- Sarvam agent provisioning, a live phone call, multilingual voice quality, and interruption behavior: not verified.
+- Docker Compose configuration: validated successfully. `docker info` did not return, so container build/start remains unverified.
+- Sarvam agent provisioning: draft created and language/call settings saved. HTTP tool, committed version, and inbound deployment are pending the masked secret step.
+- A live phone call, multilingual voice quality, and interruption behavior: not verified.
 
 ## License
 

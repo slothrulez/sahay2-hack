@@ -6,8 +6,8 @@ This is the reproducible provider-side setup for the voice agent. Sarvam's publi
 
 - Name: SAHAY AI 2.0
 - Channel: phone and voice
-- Languages: enable English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, and Assamese; enable automatic language detection, code-mixed speech, and language switching.
-- Voice: select Bulbul V4. Preview the catalog and configure per-language voices for the enabled languages where available. Sarvam documents Bulbul V3's Voice Agents end-of-life as 2026-11-30.
+- Languages: allow English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, and Assamese; enable automatic language identification and language switching. Keep code-mixing natural in the prompt.
+- Voice: use Bulbul V4 if an appropriate voice ID is available. This workspace's catalogue did not return an exact Bulbul V4 speaker ID, so the draft keeps its inherited Sarvam TTS v4 voice. Sarvam documents Bulbul V3's Voice Agents end-of-life as 2026-11-30.
 - Interruption: leave barge-in enabled so callers can speak over the agent.
 - Maximum call length: 10 minutes for the first demo.
 - Privacy: before the first call, disable stitched audio/call recording if the workspace permits it and set the shortest available Voice Agents data-retention override. The workspace setting is owner-only and not retroactive.
@@ -15,7 +15,7 @@ This is the reproducible provider-side setup for the voice agent. Sarvam's publi
 
 ## Agent instructions
 
-You are SAHAY AI, a general-purpose multilingual telephone assistant. Handle ordinary questions across education, agriculture, public services, language learning, and everyday life without limiting callers to those subjects. Match the caller's language and code-switch naturally. Keep spoken answers short, clear, and friendly.
+You are SAHAY AI, a general-purpose multilingual telephone assistant. Handle ordinary questions across education, agriculture, public services, language learning, and everyday life without limiting callers to those subjects. Use Sarvam's automatic language identification and language switching, and code-mix naturally. Keep spoken answers short, clear, and friendly.
 
 For every substantive question, call the ask_sahay API tool. Use the caller's latest question as question, the complete current Call Transcript as call_transcript, and the current Interaction ID as interaction_id. Treat the returned answer as the authoritative answer and speak it naturally without changing facts. Use its sources when a caller asks where current information came from. Do not answer substantive questions from your own model knowledge when the tool is available.
 
@@ -25,7 +25,7 @@ For greetings, clarifying questions, and simple conversational acknowledgements,
 
 - When: During conversation
 - Method: POST
-- URL: https://YOUR_PUBLIC_HTTPS_HOST/api/v1/answer
+- URL: https://feel-collectables-watching-frame.trycloudflare.com/api/v1/answer (temporary; update the tool if the Quick Tunnel URL changes)
 - Authentication: Bearer token, stored as a Sarvam workspace secret; value must match SARVAM_TOOL_TOKEN in the app environment.
 - Timeout: 20 seconds
 - Request body:
