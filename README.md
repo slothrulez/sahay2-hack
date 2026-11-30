@@ -163,12 +163,12 @@ The project owner reports that the phone number is already rented. This session 
 
 ## Current test and delivery status
 
-- Automated mock suite: 29 passed in the previous complete run. A fresh rerun stalled after 10 tests and was stopped without a final result. These tests use provider mocks.
+- Automated mock suite: **29 passed in 4.61s** with `.venv\Scripts\python.exe -m pytest -q`. These tests use provider mocks.
 - Live OpenAI smoke checks: Responses succeeded directly and through the authenticated FastAPI answer route.
 - Live Sarvam API smoke check: authenticated `GET /v2/models` returned HTTP 200 with 16 models.
-- Local Uvicorn and current public HTTPS checks: `/health/live` returned 200; a valid unauthenticated answer request returned 401.
+- Container and current public HTTPS checks: local `/health/live` returned 200 and `/health/ready` returned 204; a valid unauthenticated answer request returned 401.
 - Sarvam Python SDK 1.1.1 with microphone extras: installed and the documented imports were verified.
-- Docker Compose configuration: validated successfully. `docker info` did not return, so container build/start remains unverified.
+- Docker Compose configuration: validated; image built and `sahay2-sahay-1` is running and healthy on `127.0.0.1:8000` with Docker `27.5.1`.
 - Sarvam agent provisioning: draft created and language/call settings saved. HTTP tool, committed version, and inbound deployment are pending the masked secret step.
 - A live phone call, multilingual voice quality, and interruption behavior: not verified.
 
